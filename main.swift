@@ -207,7 +207,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextViewDelegate, NS
         let sideB = button("sidebar.left", "Toggle sidebar (⌃⌘S)", #selector(toggleSidebar))
         let folderB = button("folder.badge.plus", "New folder (⇧⌘N)", #selector(newFolder))
         let noteB = button("square.and.pencil", "New note (⌘N)", #selector(newNote))
-        let collapseB = button("circle.circle", "Shrink to bubble (⌘M)", #selector(collapseAction))
+        let collapseB = button("arrow.down.right.and.arrow.up.left", "Collapse (⌘M)", #selector(collapseAction))
         titleLabel = NSTextField(labelWithString: "")
         titleLabel.font = .systemFont(ofSize: 12, weight: .medium); titleLabel.textColor = .secondaryLabelColor
         titleLabel.lineBreakMode = .byTruncatingMiddle; titleLabel.alignment = .center

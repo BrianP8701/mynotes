@@ -9,7 +9,7 @@ A small notes pane for macOS that floats above everything, including full-screen
 ## What it does
 
 - **Always there.** Stays on top on every Space and over full-screen apps, without stealing focus from what you're working in.
-- **Out of the way.** Collapses into a living blob of liquid glass (⌘M, the ◎ button, or double-click the top bar). Click the blob and it pours back out into the pane. The top-right corner stays put both ways.
+- **Out of the way.** Collapses into a living blob of liquid glass (⌘M, the ↘↖ button, or double-click the top bar). Click the blob and it pours back out into the pane. The top-right corner stays put both ways.
 - **Feels like liquid.** Drag the blob and it stretches, trails and wobbles back into shape.
 - **Folders and notes.** A sidebar file tree. Notes are plain `.md` files in `~/Library/Application Support/MyNotes/Notes`, so they're yours.
 - **Quiet.** Lives in the menu bar, no Dock icon. Optional open at login.

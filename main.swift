@@ -46,14 +46,30 @@ final class Panel: NSPanel {
     override func performKeyEquivalent(with e: NSEvent) -> Bool {
         super.performKeyEquivalent(with: e) || (NSApp.mainMenu?.performKeyEquivalent(with: e) ?? false)
     }
+    // The window carries a transparent margin around the shape; don't let AppKit
+    // push that margin below the menu bar (which kept the pane ~44pt from the top).
+    override func constrainFrameRect(_ r: NSRect, to screen: NSScreen?) -> NSRect { r }
 }
 
 final class Header: NSView {
     var onDoubleClick: (() -> Void)?
     override func acceptsFirstMouse(for e: NSEvent?) -> Bool { true }
+    private var start: (mouse: NSPoint, origin: NSPoint)?
     override func mouseDown(with e: NSEvent) {
-        if e.clickCount == 2 { onDoubleClick?() } else { window?.performDrag(with: e) }
+        if e.clickCount == 2 { onDoubleClick?(); start = nil; return }
+        if let w = window { start = (NSEvent.mouseLocation, w.frame.origin) }
     }
+    // Manual drag (not performDrag) so the pane can reach the top of the screen.
+    override func mouseDragged(with e: NSEvent) {
+        guard let w = window, let s = start else { return }
+        let m = NSEvent.mouseLocation
+        var o = NSPoint(x: s.origin.x + m.x - s.mouse.x, y: s.origin.y + m.y - s.mouse.y)
+        if let vf = (w.screen ?? NSScreen.main)?.visibleFrame {
+            o.y = min(o.y, vf.maxY - w.frame.height + liquidMargin)   // pane top stops at the menu bar
+        }
+        w.setFrameOrigin(o)
+    }
+    override func mouseUp(with e: NSEvent) { start = nil }
 }
 
 /// Button that shows the pointing-hand cursor on hover, even when the panel isn't key.

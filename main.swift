@@ -273,7 +273,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextViewDelegate, NS
         editor.documentView = tv
         textView = tv
         textView.drawsBackground = false
-        textView.font = .systemFont(ofSize: 13)
+        textView.font = .systemFont(ofSize: 13 * zoom)
         textView.textColor = .labelColor; textView.insertionPointColor = .labelColor
         textView.isRichText = false; textView.allowsUndo = true
         textView.isAutomaticQuoteSubstitutionEnabled = false; textView.isAutomaticDashSubstitutionEnabled = false
@@ -343,8 +343,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextViewDelegate, NS
         e.addItem(withTitle: "Paste", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
         e.addItem(withTitle: "Select All", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         e.addItem(withTitle: "Find", action: #selector(NSTextView.performFindPanelAction(_:)), keyEquivalent: "f").tag = 1
+        let v = sub("View")
+        v.addItem(withTitle: "Zoom In", action: #selector(zoomIn), keyEquivalent: "=").target = self
+        let plus = v.addItem(withTitle: "Zoom In", action: #selector(zoomIn), keyEquivalent: "+")
+        plus.target = self; plus.isHidden = true; plus.allowsKeyEquivalentWhenHidden = true
+        v.addItem(withTitle: "Zoom Out", action: #selector(zoomOut), keyEquivalent: "-").target = self
+        v.addItem(withTitle: "Actual Size", action: #selector(zoomReset), keyEquivalent: "0").target = self
         NSApp.mainMenu = main
     }
+
+    // MARK: zoom (editor text size, remembered)
+    var zoom: CGFloat {
+        get { let z = ud.double(forKey: "zoom"); return z > 0 ? CGFloat(z) : 1 }
+        set { ud.set(Double(min(3, max(0.5, newValue))), forKey: "zoom"); textView.font = .systemFont(ofSize: 13 * zoom) }
+    }
+    @objc func zoomIn() { zoom = (zoom * 10 + 1).rounded() / 10 }
+    @objc func zoomOut() { zoom = (zoom * 10 - 1).rounded() / 10 }
+    @objc func zoomReset() { zoom = 1 }
 
     func buildStatusItem() {
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)

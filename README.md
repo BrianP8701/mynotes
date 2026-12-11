@@ -33,6 +33,7 @@ open ~/Applications/MyNotes.app
 | ⇧⌘N | New folder |
 | ⌃⌘S | Toggle sidebar |
 | ⌘M | Collapse to the blob |
+| ⌘+ / ⌘- / ⌘0 | Zoom text in / out / actual size |
 | Return | Rename the selected note or folder |
 | Delete | Move it to the Trash |
 
